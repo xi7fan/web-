@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文物藏品管理系统 · R03 提用出库与验收归库</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- P00 角色登录与工作台入口 -->
+<section class="login" id="view-login">
+  <form class="login-card" id="login-form" novalidate>
+    <h1>文物藏品管理系统</h1>
+    <p class="login-sub">R03 提用出库 · 验收归库</p>
+    <label class="fld">账号<input id="login-user" value="admin" autocomplete="username"></label>
+    <label class="fld">密码<input id="login-pass" type="password" value="123456" autocomplete="current-password"></label>
+    <label class="fld">角色
+      <select id="login-role">
+        <option value="keeper">库房管理员（张卫东）</option>
+        <option value="curator">保管人员（李静）</option>
+        <option value="analyst">统计人员（赵敏）</option>
+      </select>
+    </label>
+    <button class="btn btn-login" type="submit">登 录</button>
+    <p class="login-tip">教学演示环境：任意账号密码均可登录，角色请手动选择</p>
+  </form>
+</section>
+
+<!-- 主框架 -->
+<div class="app" id="view-app" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◈</span>文物藏品管理系统<span class="ver">R03 V1.0</span></div>
+    <div class="topbar-right">
+      <span id="who" class="who"></span>
+      <button class="btn btn-ghost" id="btn-logout" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <p class="side-tip">跨模块入口</p>
+        <button class="link-btn" id="btn-goto-r02" type="button">→ 藏品档案 R02</button>
+        <button class="link-btn" id="btn-goto-r04" type="button">→ 库房盘点 R04</button>
+        <button class="link-btn" id="btn-reset" type="button">↺ 重置演示数据</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <p class="flash" id="flash" role="status" hidden></p>
+      <section class="page" id="page-dashboard" hidden></section>
+      <section class="page" id="page-out" hidden></section>
+      <section class="page" id="page-in" hidden></section>
+      <section class="page" id="page-records" hidden></section>
+      <section class="page" id="page-form" hidden></section>
+    </main>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

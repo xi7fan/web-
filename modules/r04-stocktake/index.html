@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R04 库房盘点 · 占位页</title>
+<link rel="stylesheet" href="../../assets/css/common.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span>文物藏品管理系统<span class="ver">R04</span></div>
+  <div class="right"><span id="who"></span></div>
+</header>
+<div class="wrap" id="main">
+  <p class="crumb"><a href="../../index.html">系统入口</a> / R04 库房盘点</p>
+  <div class="page-head">
+    <div>
+      <h1><span class="code">R04</span>库房盘点</h1>
+      <p class="sub">按任务核对登记账、实物、编目卡与档案照片；标记账物一致或登记差异，填写处置结果，结果输出给 R05 统计。</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>当前收到的参数</h2>
+    <dl class="kv" id="params"></dl>
+  </div>
+
+  <div class="panel">
+    <h2>从 R03 带来的出入库状态（演示读写约定）</h2>
+    <p class="sub">正式实现时直接读 <span class="mono">data/out-records.json</span> 与 <span class="mono">data/collections.json</span>，判断该藏品的理论库位与实际在库状态。</p>
+    <div class="actions">
+      <button class="btn" id="to-r03" type="button">回到 R03 查看出入库记录</button>
+      <a class="btn" href="../../index.html">返回系统入口</a>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function () {
+  document.getElementById('who').innerHTML = '当前角色：<b>' + WWMS.roleInfo().title + '</b>（' + WWMS.roleInfo().name + '）';
+  var regNo = WWMS.getParam('regNo');
+  document.getElementById('params').innerHTML =
+    '<div><dt>regNo 藏品编号</dt><dd class="mono">' + (regNo || '（未传入）') + '</dd></div>' +
+    '<div><dt>from 来源模块</dt><dd>' + (WWMS.getParam('from') || '—') + '</dd></div>' +
+    '<div><dt>role 角色</dt><dd>' + WWMS.getRole() + '</dd></div>';
+
+  document.getElementById('to-r03').addEventListener('click', function () {
+    WWMS.goModule('R03', { regNo: regNo, from: 'R04' });
+  });
+
+  WWMS.comingSoon('R04', 'D', [
+    '读 R02 藏品档案 + R03 出入库记录，得到理论库位与实际状态',
+    '盘点表：标记「账物一致」或登记差异（差异类型、说明、照片）',
+    '差异进入待处理列表，填写处置结果后标记「已处理」',
+    '把盘点标记回写到藏品数据，供 R05 统计读取'
+  ]);
+})();
+</script>
+</body>
+</html>

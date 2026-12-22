@@ -1,0 +1,65 @@
+[
+  {
+    "regNo": "WW-2026-0001",
+    "tempNo": "",
+    "name": "青釉瓷碗",
+    "category": "瓷器",
+    "era": "北宋",
+    "store": "一号库房 A区 03架 02层",
+    "status": "出库中"
+  },
+  {
+    "regNo": "WW-2026-0002",
+    "tempNo": "",
+    "name": "清代青花缠枝莲纹碗",
+    "category": "瓷器",
+    "era": "清乾隆",
+    "store": "一号库房 A区 02架 01层",
+    "status": "在库"
+  },
+  {
+    "regNo": "WW-2026-0003",
+    "tempNo": "",
+    "name": "汉代灰陶罐",
+    "category": "陶器",
+    "era": "东汉",
+    "store": "二号库房 B区 01架 03层",
+    "status": "在库"
+  },
+  {
+    "regNo": "WW-2026-0004",
+    "tempNo": "",
+    "name": "宋代青瓷盏",
+    "category": "瓷器",
+    "era": "南宋",
+    "store": "一号库房 A区 03架 01层",
+    "status": "在库"
+  },
+  {
+    "regNo": "WW-2026-0005",
+    "tempNo": "",
+    "name": "战国青铜剑",
+    "category": "金属器",
+    "era": "战国",
+    "store": "二号库房 C区 05架 01层",
+    "status": "在库"
+  },
+  {
+    "regNo": "WW-2026-0006",
+    "tempNo": "",
+    "name": "民国木雕花板",
+    "category": "竹木器",
+    "era": "民国",
+    "store": "二号库房 C区 06架 01层",
+    "status": "在库"
+  },
+  {
+    "regNo": "",
+    "tempNo": "LS-2026-0018",
+    "name": "清代粉彩笔筒",
+    "category": "瓷器",
+    "era": "清光绪",
+    "store": "待定",
+    "status": "未建账"
+  }
+]

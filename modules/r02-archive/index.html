@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R02 入藏建账 · 占位页</title>
+<link rel="stylesheet" href="../../assets/css/common.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span>文物藏品管理系统<span class="ver">R02</span></div>
+  <div class="right"><span id="who"></span></div>
+</header>
+<div class="wrap" id="main">
+  <p class="crumb"><a href="../../index.html">系统入口</a> / R02 入藏建账</p>
+  <div class="page-head">
+    <div>
+      <h1><span class="code">R02</span>入藏建账</h1>
+      <p class="sub">选取待入藏资料，生成总登记号与正式藏品档案（状态：在库），档案供 R03 出库、R04 盘点、R05 统计读取。</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>当前收到的参数</h2>
+    <dl class="kv" id="params"></dl>
+  </div>
+
+  <div class="panel">
+    <h2>交给 R03 演示用：按总登记号办理提用出库</h2>
+    <p class="sub" style="margin-bottom:10px">正式实现时这里应列出档案详情，并在详情页放「办理提用出库」按钮；现在先用输入框验证跨模块传参。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <label style="font-size:12.5px;color:#4a5f78">总登记号
+        <input id="regNo" style="display:block;margin-top:4px;height:36px;padding:0 10px;border:1px solid #d3dde9;border-radius:3px;width:260px" placeholder="例如 WW-2026-0004">
+      </label>
+      <button class="btn btn-primary" id="to-r03" type="button">办理提用出库 → R03</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="../../index.html">返回系统入口</a>
+  </div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function () {
+  document.getElementById('who').innerHTML = '当前角色：<b>' + WWMS.roleInfo().title + '</b>（' + WWMS.roleInfo().name + '）';
+  var regNo = WWMS.getParam('regNo');
+  document.getElementById('params').innerHTML =
+    '<div><dt>regNo 藏品编号</dt><dd class="mono">' + (regNo || '（未传入）') + '</dd></div>' +
+    '<div><dt>from 来源模块</dt><dd>' + (WWMS.getParam('from') || '—') + '</dd></div>' +
+    '<div><dt>role 角色</dt><dd>' + WWMS.getRole() + '</dd></div>';
+  if (regNo) document.getElementById('regNo').value = regNo;
+
+  document.getElementById('to-r03').addEventListener('click', function () {
+    var v = document.getElementById('regNo').value.trim();
+    if (!v) { alert('请先填写总登记号'); return; }
+    WWMS.goModule('R03', { regNo: v, from: 'R02' });
+  });
+
+  WWMS.comingSoon('R02', 'B', [
+    '读 R01 的待入藏资料，核对后生成总登记号（一件一号、不得复用）',
+    '生成正式藏品档案：总登记号、库位、状态 = 在库',
+    '建账成功后把原资料状态改为「已入藏」，不可重复建账',
+    '档案详情页放「办理提用出库」按钮，带 regNo 跳 R03'
+  ]);
+})();
+</script>
+</body>
+</html>
