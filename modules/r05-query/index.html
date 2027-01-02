@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R05 藏品查询与统计 · 占位页</title>
+<link rel="stylesheet" href="../../assets/css/common.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span>文物藏品管理系统<span class="ver">R05</span></div>
+  <div class="right"><span id="who"></span></div>
+</header>
+<div class="wrap" id="main">
+  <p class="crumb"><a href="../../index.html">系统入口</a> / R05 藏品查询与统计</p>
+  <div class="page-head">
+    <div>
+      <h1><span class="code">R05</span>藏品查询与统计</h1>
+      <p class="sub">按库房、状态、类别筛选与统计在库数量；读取 R02 档案、R03 出入库状态、R04 盘点标记；统一入口与导航由本模块汇总。</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card blue"><p class="num">5</p><p class="lb">在库藏品（示例）</p></div>
+    <div class="card amber"><p class="num">1</p><p class="lb">出库中（示例）</p></div>
+    <div class="card pink"><p class="num">1</p><p class="lb">超期未归（示例）</p></div>
+  </div>
+
+  <div class="panel">
+    <h2>当前收到的参数</h2>
+    <dl class="kv" id="params"></dl>
+  </div>
+
+  <div class="panel">
+    <h2>跨模块入口（统计条目点击后跳转）</h2>
+    <div class="actions">
+      <button class="btn" data-to="R01" type="button">R01 基础资料登记</button>
+      <button class="btn" data-to="R02" type="button">R02 入藏建账</button>
+      <button class="btn btn-primary" data-to="R03" type="button">R03 提用出库与归库</button>
+      <button class="btn" data-to="R04" type="button">R04 库房盘点</button>
+      <a class="btn" href="../../index.html">返回系统入口</a>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function () {
+  document.getElementById('who').innerHTML = '当前角色：<b>' + WWMS.roleInfo().title + '</b>（' + WWMS.roleInfo().name + '）';
+  var regNo = WWMS.getParam('regNo');
+  document.getElementById('params').innerHTML =
+    '<div><dt>regNo 藏品编号</dt><dd class="mono">' + (regNo || '（未传入）') + '</dd></div>' +
+    '<div><dt>from 来源模块</dt><dd>' + (WWMS.getParam('from') || '—') + '</dd></div>' +
+    '<div><dt>role 角色</dt><dd>' + WWMS.getRole() + '</dd></div>';
+
+  document.querySelectorAll('[data-to]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      WWMS.goModule(b.getAttribute('data-to'), { regNo: regNo, from: 'R05' });
+    });
+  });
+
+  WWMS.comingSoon('R05', 'E（组长）', [
+    '统一首页、统一角色登录切换（本仓库根目录 index.html 已具备）',
+    '按库房 / 状态 / 类别筛选，统计各库房在库数量，筛选无结果时显示空状态',
+    '读取 R02 档案、R03 出入库状态、R04 盘点差异标记',
+    '统计条目点击后跳到对应模块详情页，带 regNo',
+    '负责 06 完整原型、07 完整源码的汇总归档'
+  ]);
+})();
+</script>
+</body>
+</html>
