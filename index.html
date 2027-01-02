@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文物藏品管理系统 · 统一入口</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  .login { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg,#1c6cb0 0%,#14568f 55%,#0f4877 100%); }
+  .login-card { width: min(380px, calc(100% - 32px)); background: #fff; border-radius: 6px; padding: 28px 30px 22px; box-shadow: 0 12px 32px rgba(8,30,55,.28); }
+  .login-card h1 { font-size: 21px; text-align: center; letter-spacing: 1px; color: #16324f; padding-bottom: 10px; border-bottom: 1px solid #eef2f7; }
+  .login-sub { text-align: center; color: var(--muted); font-size: 12.5px; margin: 10px 0 18px; }
+  .fld { display: block; font-size: 13px; color: #445a75; margin-bottom: 14px; }
+  .fld input, .fld select { width: 100%; height: 38px; margin-top: 6px; padding: 0 10px; border: 1px solid #d3dde9; border-radius: 3px; background: #fff; }
+  .fld input:focus, .fld select:focus { outline: none; border-color: #2f7ec4; box-shadow: 0 0 0 2px #e3efff; }
+  .btn-login { width: 100%; height: 42px; margin-top: 6px; background: #27496b; color: #fff; border: 1px solid #27496b; border-radius: 3px; font-size: 15px; letter-spacing: 4px; cursor: pointer; }
+  .btn-login:hover { background: #2f5b85; }
+  .login-tip { text-align: center; color: #9aa9bb; font-size: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<section class="login" id="view-login">
+  <form class="login-card" id="login-form" novalidate>
+    <h1>文物藏品管理系统</h1>
+    <p class="login-sub">登记 · 建账 · 出入库 · 盘点 · 统计</p>
+    <label class="fld">账号<input id="login-user" value="admin" autocomplete="username"></label>
+    <label class="fld">密码<input id="login-pass" type="password" value="123456" autocomplete="current-password"></label>
+    <label class="fld">角色
+      <select id="login-role">
+        <option value="keeper">库房管理员（张卫东）</option>
+        <option value="curator">保管人员（李静）</option>
+        <option value="staff">陈列部人员（李梅）</option>
+        <option value="approver">审批人员（王建国）</option>
+        <option value="analyst">统计人员（赵敏）</option>
+      </select>
+    </label>
+    <button class="btn-login" type="submit">登 录</button>
+    <p class="login-tip">教学演示环境：任意账号密码均可登录，角色请手动选择</p>
+  </form>
+</section>
+
+<!-- 工作台 / 模块导航 -->
+<div id="view-app" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◈</span>文物藏品管理系统<span class="ver">V1.0</span></div>
+    <div class="right">
+      <span id="who"></span>
+      <button class="btn btn-ghost" id="btn-switch" type="button">切换角色</button>
+    </div>
+  </header>
+
+  <div class="wrap" id="main">
+    <div class="page-head">
+      <div>
+        <h1>系统入口</h1>
+        <p class="sub">选择角色后可进入任意模块。各模块共用同一套界面风格与数据字段，跳转统一携带藏品编号 <span class="mono">regNo</span>。</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card blue"><p class="num">1286</p><p class="lb">馆藏文物总数（示例）</p></div>
+      <div class="card amber"><p class="num">5</p><p class="lb">在做的业务模块</p></div>
+      <div class="card pink"><p class="num">1</p><p class="lb">待归库（示例）</p></div>
+    </div>
+
+    <div class="modules">
+      <a class="mod" href="modules/r01-register/index.html" data-code="R01">
+        <span class="no">R01</span>
+        <h3>基础资料登记</h3>
+        <p>登记名称、类别、年代、质地、来源，形成待入藏资料，输出给 R02 建账。</p>
+        <span class="owner">负责人：A</span>
+        <span class="go">进入模块 →</span>
+      </a>
+      <a class="mod" href="modules/r02-archive/index.html" data-code="R02">
+        <span class="no">R02</span>
+        <h3>入藏建账</h3>
+        <p>选取待入藏资料，生成总登记号与正式藏品档案，提供档案给 R03 / R04 / R05。</p>
+        <span class="owner">负责人：B</span>
+        <span class="go">进入模块 →</span>
+      </a>
+      <a class="mod" href="modules/r03-out-in/index.html" data-code="R03">
+        <span class="no">R03</span>
+        <h3>提用出库 &amp; 验收归库</h3>
+        <p>库房点交出库、展陈结束验收归库，改藏品状态为「出库中 / 在库」，输出出入库记录。</p>
+        <span class="owner">负责人：C（本模块已完成）</span>
+        <span class="go">进入模块 →</span>
+      </a>
+      <a class="mod" href="modules/r04-stocktake/index.html" data-code="R04">
+        <span class="no">R04</span>
+        <h3>库房盘点</h3>
+        <p>账物核对，标记账物一致或登记差异，填写处置结果，结果输出给 R05。</p>
+        <span class="owner">负责人：D</span>
+        <span class="go">进入模块 →</span>
+      </a>
+      <a class="mod" href="modules/r05-query/index.html" data-code="R05">
+        <span class="no">R05</span>
+        <h3>藏品查询与统计</h3>
+        <p>按库房、状态、类别筛选与统计，读取全部上游数据，统一入口与导航由本模块汇总。</p>
+        <span class="owner">负责人：E（组长）</span>
+        <span class="go">进入模块 →</span>
+      </a>
+      <div class="mod" style="background:#f7fafd">
+        <span class="no">DOCS</span>
+        <h3>文档与约定</h3>
+        <p>集成约定、需求规格说明书、AI 使用说明。</p>
+        <span class="owner">全组</span>
+        <span class="go"><a href="README.md">README</a> · <a href="docs/集成约定.md">集成约定</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  var roleSelect = document.getElementById('login-role');
+  roleSelect.value = WWMS.getRole();
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    WWMS.setRole(roleSelect.value);
+    showApp();
+  });
+
+  document.getElementById('btn-switch').addEventListener('click', function () {
+    document.getElementById('view-app').hidden = true;
+    document.getElementById('view-login').hidden = false;
+    roleSelect.value = WWMS.getRole();
+  });
+
+  function showApp() {
+    document.getElementById('view-login').hidden = true;
+    document.getElementById('view-app').hidden = false;
+    var r = WWMS.roleInfo();
+    document.getElementById('who').innerHTML = '当前角色：<b>' + r.title + '</b>（' + r.name + '）';
+    // 给所有模块链接补上 role 参数，保证进去后角色一致
+    document.querySelectorAll('.mod[data-code]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href') + '?role=' + encodeURIComponent(WWMS.getRole()));
+    });
+  }
+
+  // 支持 index.html?role=keeper&autologin=1 直接进
+  var q = new URLSearchParams(location.search);
+  if (q.get('autologin') === '1') {
+    if (q.get('role')) roleSelect.value = q.get('role');
+    WWMS.setRole(roleSelect.value);
+    showApp();
+  }
+})();
+</script>
+</body>
+</html>
